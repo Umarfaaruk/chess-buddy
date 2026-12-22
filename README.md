@@ -1,50 +1,79 @@
-
 # Chess Buddy
 
-**Live Application:** https://chess-buddy.streamlit.app/
+Play chess against the Stockfish engine in your browser. Built with Python and Streamlit.
 
-Chess Buddy is a web-based chess application built with Streamlit. It provides a straightforward interface for users to play chess against an AI opponent using standard coordinate notation.
+**Play it here:** https://chess-buddy.streamlit.app/
 
-## How to Play
+![A game in progress, with the board, move input and move list](docs/screenshot.png)
 
-The game relies on text-based coordinate inputs for piece movement.
+## Features
 
-To make a move, enter the starting square and the destination square in the input field.
+- Four difficulty levels, from Beginner (about 1350 Elo) to Grandmaster (about 2800)
+- Play as White or Black
+- Undo, a move list, and highlighting for the last move and checks
+- Detects checkmate, stalemate, insufficient material, threefold repetition and the fifty-move rule
+- Download a game as PGN to open it in other chess apps
 
-  * **Example 1:** To move a pawn from e2 to e4, type `e2e4`.
-  * **Example 2:** To move a knight from b1 to c3, type `b1c3`.
+## Entering moves
 
-The board will automatically update, and the AI will respond with its move.
+Type a move and press Enter. Both common formats work:
 
-## Local Installation
+| Move | Coordinates | Standard notation |
+| --- | --- | --- |
+| Pawn from e2 to e4 | `e2e4` | `e4` |
+| Knight from g1 to f3 | `g1f3` | `Nf3` |
+| Castle kingside as White | `e1g1` | `O-O` |
+| Promote to a knight | `e7e8n` | `e8=N` |
 
-To run this project on your local machine, ensure you have Python installed, and then follow these steps:
+With coordinates, a pawn that reaches the last rank becomes a queen unless you name another piece.
 
-1.  **Clone the repository:**
+## Run it locally
 
-    ```bash
-    git clone https://github.com//Umarfaaruk/chess-buddy.git
-    cd chess-buddy
-    ```
+You need Python 3.11 or newer and Stockfish.
 
-2.  **Install dependencies:**
+1. Install Stockfish:
+   - **Debian or Ubuntu:** `sudo apt install stockfish`
+   - **macOS:** `brew install stockfish`
+   - **Windows:** download it from [stockfishchess.org](https://stockfishchess.org/download/) and put the
+     `.exe` in a folder named `stockfish` inside this project.
 
-    ```bash
-    pip install -r requirements.txt
-    ```
+   If it is installed somewhere else, set the `STOCKFISH_PATH` environment variable to the executable.
 
-3.  **Start the application:**
+2. Get the code and start the app:
 
-    ```bash
-    streamlit_app.py
-    ```
+   ```bash
+   git clone https://github.com/Umarfaaruk/chess-buddy.git
+   cd chess-buddy
+   pip install -r requirements.txt
+   streamlit run streamlit_app.py
+   ```
 
-## Technologies Used
+The app opens at http://localhost:8501.
 
-  * **Python:** Core application logic.
-  * **Streamlit:** Frontend web framework.
-  * **python-chess:** Move validation and board generation.
+## Project layout
+
+| Path | Purpose |
+| --- | --- |
+| `streamlit_app.py` | The page: board, controls and turn order |
+| `chess_buddy/game.py` | Reading moves, game results, undo and PGN export |
+| `chess_buddy/engine.py` | Finding and running Stockfish |
+| `tests/` | Tests for the rules, the engine and the page |
+| `packages.txt` | System packages that Streamlit Community Cloud installs |
+
+## Development
+
+```bash
+pip install -r requirements-dev.txt
+ruff check .
+pytest
+```
+
+Tests that need Stockfish are skipped when it is not installed.
 
 ## Author
 
-Mahmmed Umar Faaruk.
+Mahmmed Umar Faaruk
+
+## License
+
+[Apache License 2.0](LICENSE)
